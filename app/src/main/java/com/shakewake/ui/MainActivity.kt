@@ -122,7 +122,7 @@ class MainActivity : AppCompatActivity() {
         binding.rbModeLock.setOnCheckedChangeListener { _, checked ->
             if (checked) {
                 if (!dpm.isAdminActive(adminComponent)) {
-                    Toast.makeText(this, "Aktifkan Device Admin dulu!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Enable Device Admin first!", Toast.LENGTH_SHORT).show()
                     binding.rbModeWake.isChecked = true
                 } else {
                     saveMode(ShakeWakeService.MODE_LOCK)
@@ -132,7 +132,7 @@ class MainActivity : AppCompatActivity() {
         binding.rbModeBoth.setOnCheckedChangeListener { _, checked ->
             if (checked) {
                 if (!dpm.isAdminActive(adminComponent)) {
-                    Toast.makeText(this, "Aktifkan Device Admin dulu!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Enable Device Admin first!", Toast.LENGTH_SHORT).show()
                     binding.rbModeWake.isChecked = true
                 } else {
                     saveMode(ShakeWakeService.MODE_BOTH)
@@ -143,13 +143,13 @@ class MainActivity : AppCompatActivity() {
         // Tombol aktifkan Device Admin
         binding.btnAdmin.setOnClickListener {
             if (dpm.isAdminActive(adminComponent)) {
-                Toast.makeText(this, "✓ Device Admin sudah aktif", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "✓ Device Admin already active", Toast.LENGTH_SHORT).show()
             } else {
                 val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
                     putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, adminComponent)
                     putExtra(
                         DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                        "Diperlukan untuk mematikan layar saat HP digoyangkan (tanpa root)"
+                        "Required to turn off the screen when the phone is shaken (no root)"
                     )
                 }
                 startActivityForResult(intent, REQUEST_ADMIN)
@@ -157,7 +157,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.btnTest.setOnClickListener {
-            Toast.makeText(this, "🔔 Goyangkan HP sekarang!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "🔔 Shake your phone now!", Toast.LENGTH_SHORT).show()
         }
 
         // Tombol minta izin Battery Unrestricted (penting untuk Samsung)
@@ -173,21 +173,21 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateSensLabel(v: Float) {
         val label = when {
-            v < 1.3f -> "Sangat Sensitif"
+            v < 1.3f -> "Very Sensitive"
             v < 1.7f -> "Normal"
-            v < 2.3f -> "Keras"
-            else     -> "Sangat Keras"
+            v < 2.3f -> "Strong"
+            else     -> "Very Strong"
         }
         binding.tvSensibility.text = "%.1f  ·  $label".format(v)
     }
 
     private fun updateShakeCountLabel(count: Int) {
-        binding.tvShakeCount.text = "${count}× goyangan"
+        binding.tvShakeCount.text = "${count}× shakes"
     }
 
     private fun updateStatusUI() {
         val on = prefs.getBoolean("enabled", false)
-        binding.tvStatus.text = if (on) "● Aktif — Goyangkan HP" else "○ Nonaktif"
+        binding.tvStatus.text = if (on) "● Active — Shake your phone" else "○ Inactive"
         binding.tvStatus.setTextColor(
             if (on) getColor(android.R.color.holo_green_light)
             else    getColor(android.R.color.darker_gray)
@@ -199,7 +199,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateAdminUI() {
         val active = dpm.isAdminActive(adminComponent)
-        binding.btnAdmin.text = if (active) "✓ Device Admin Aktif" else "Aktifkan Device Admin"
+        binding.btnAdmin.text = if (active) "✓ Device Admin Active" else "Enable Device Admin"
         binding.btnAdmin.alpha = if (active) 0.6f else 1.0f
         binding.rbModeLock.isEnabled = active
         binding.rbModeBoth.isEnabled = active
@@ -213,7 +213,7 @@ class MainActivity : AppCompatActivity() {
     private fun updateBatteryUI() {
         val unrestricted = isIgnoringBatteryOptimizations()
         binding.btnBattery.text = if (unrestricted)
-            "✓ Battery Unrestricted Aktif" else "Aktifkan Battery Unrestricted"
+            "✓ Battery Unrestricted Active" else "Enable Battery Unrestricted"
         binding.btnBattery.alpha = if (unrestricted) 0.6f else 1.0f
     }
 
@@ -222,7 +222,7 @@ class MainActivity : AppCompatActivity() {
         if (!isIgnoringBatteryOptimizations()) {
             Toast.makeText(
                 this,
-                "⚠ Aktifkan 'Battery Unrestricted' agar ShakeWake tidak dimatikan sistem",
+                "⚠ Enable 'Battery Unrestricted' so the system doesn't kill ShakeWake",
                 Toast.LENGTH_LONG
             ).show()
         }
@@ -231,7 +231,7 @@ class MainActivity : AppCompatActivity() {
     @Suppress("BatteryLife")
     private fun requestIgnoreBatteryOptimization() {
         if (isIgnoringBatteryOptimizations()) {
-            Toast.makeText(this, "✓ Sudah unrestricted", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "✓ Already unrestricted", Toast.LENGTH_SHORT).show()
             return
         }
         try {
@@ -244,7 +244,7 @@ class MainActivity : AppCompatActivity() {
             try {
                 startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
             } catch (_: Exception) {
-                Toast.makeText(this, "Buka manual: Setelan → Baterai → ShakeWake", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "Open manually: Settings → Battery → ShakeWake", Toast.LENGTH_LONG).show()
             }
         }
     }

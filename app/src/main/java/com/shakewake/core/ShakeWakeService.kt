@@ -222,7 +222,7 @@ class ShakeWakeService : LifecycleService() {
                 CHANNEL_ID, "ShakeWake Service",
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Berjalan di background untuk mendeteksi goyangan"
+                description = "Running in the background to detect shakes"
                 setShowBadge(false)
             }
             getSystemService(NotificationManager::class.java).createNotificationChannel(chan)
@@ -235,8 +235,8 @@ class ShakeWakeService : LifecycleService() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("ShakeWake Aktif")
-            .setContentText("Goyangkan HP untuk kontrol layar")
+            .setContentTitle("ShakeWake Active")
+            .setContentText("Shake the phone to control the screen")
             .setSmallIcon(R.drawable.ic_shake_notif)
             .setContentIntent(pi)
             .setOngoing(true)

@@ -50,7 +50,7 @@
                     <TextView
                         android:layout_width="0dp" android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Aktifkan ShakeWake"
+                        android:text="Enable ShakeWake"
                         android:textSize="16sp" android:textStyle="bold"
                         android:textColor="@color/text_primary"/>
                     <com.google.android.material.switchmaterial.SwitchMaterial
@@ -62,7 +62,7 @@
                     android:id="@+id/tvStatus"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="○ Nonaktif"
+                    android:text="○ Inactive"
                     android:textSize="13sp" android:textColor="@color/text_muted"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -79,7 +79,7 @@
 
                 <TextView
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="⚡  Mode Goyangan"
+                    android:text="⚡  Shake Mode"
                     android:textSize="14sp" android:textStyle="bold"
                     android:textColor="@color/text_muted" android:letterSpacing="0.05"
                     android:layout_marginBottom="14dp"/>
@@ -91,7 +91,7 @@
                     <RadioButton
                         android:id="@+id/rbModeWake"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="🌟  Nyalakan Layar (Wake)"
+                        android:text="🌟  Wake Screen"
                         android:textColor="@color/text_primary" android:textSize="14sp"
                         android:paddingVertical="8dp"
                         android:buttonTint="@color/accent"
@@ -100,7 +100,7 @@
                     <RadioButton
                         android:id="@+id/rbModeLock"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="🔒  Matikan Layar (Lock)"
+                        android:text="🔒  Turn Off Screen (Lock)"
                         android:textColor="@color/text_primary" android:textSize="14sp"
                         android:paddingVertical="8dp"
                         android:buttonTint="@color/accent"
@@ -109,7 +109,7 @@
                     <RadioButton
                         android:id="@+id/rbModeBoth"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="🔄  Otomatis (Mati↔Nyala)"
+                        android:text="🔄  Auto (Off↔On)"
                         android:textColor="@color/text_primary" android:textSize="14sp"
                         android:paddingVertical="8dp"
                         android:buttonTint="@color/accent"
@@ -119,7 +119,7 @@
                 <TextView
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:text="⚠ Mode Lock &amp; Otomatis butuh Device Admin (aktifkan di bawah)"
+                    android:text="⚠ Lock &amp; Auto modes require Device Admin (enable below)"
                     android:textSize="11sp" android:textColor="@color/text_muted"
                     android:lineSpacingMultiplier="1.4"/>
             </LinearLayout>
@@ -142,14 +142,14 @@
                     android:layout_marginBottom="8dp"/>
                 <TextView
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="WAJIB untuk Samsung agar ShakeWake tidak dimatikan sistem saat layar mati lama."
+                    android:text="REQUIRED for Samsung so the system doesn't kill ShakeWake while the screen is off for a long time."
                     android:textSize="12sp" android:textColor="@color/text_secondary"
                     android:lineSpacingMultiplier="1.4"
                     android:layout_marginBottom="14dp"/>
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnBattery"
                     android:layout_width="match_parent" android:layout_height="48dp"
-                    android:text="Aktifkan Battery Unrestricted"
+                    android:text="Enable Battery Unrestricted"
                     android:textSize="14sp" android:textStyle="bold"
                     app:backgroundTint="@color/accent"
                     app:cornerRadius="12dp"/>
@@ -173,14 +173,14 @@
                     android:layout_marginBottom="8dp"/>
                 <TextView
                     android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="Diperlukan untuk fitur matikan layar. Aktifkan sekali saja, tidak perlu root."
+                    android:text="Required for the turn-off-screen feature. Enable once, no root needed."
                     android:textSize="12sp" android:textColor="@color/text_secondary"
                     android:lineSpacingMultiplier="1.4"
                     android:layout_marginBottom="14dp"/>
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAdmin"
                     android:layout_width="match_parent" android:layout_height="48dp"
-                    android:text="Aktifkan Device Admin"
+                    android:text="Enable Device Admin"
                     android:textSize="14sp" android:textStyle="bold"
                     app:backgroundTint="@color/accent"
                     app:cornerRadius="12dp"/>
@@ -203,7 +203,7 @@
                     <TextView
                         android:layout_width="0dp" android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="🎯  Sensitivitas"
+                        android:text="🎯  Sensitivity"
                         android:textSize="14sp" android:textStyle="bold"
                         android:textColor="@color/text_muted" android:letterSpacing="0.05"/>
                     <TextView
@@ -222,9 +222,9 @@
                     android:orientation="horizontal" android:layout_marginTop="6dp">
                     <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Sangat Sensitif" android:textSize="10sp" android:textColor="@color/text_muted"/>
+                        android:text="Very Sensitive" android:textSize="10sp" android:textColor="@color/text_muted"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="Keras" android:textSize="10sp" android:textColor="@color/text_muted"/>
+                        android:text="Strong" android:textSize="10sp" android:textColor="@color/text_muted"/>
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -245,13 +245,13 @@
                     <TextView
                         android:layout_width="0dp" android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="📳  Jumlah Goyangan"
+                        android:text="📳  Shake Count"
                         android:textSize="14sp" android:textStyle="bold"
                         android:textColor="@color/text_muted" android:letterSpacing="0.05"/>
                     <TextView
                         android:id="@+id/tvShakeCount"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="2× goyangan"
+                        android:text="2× shakes"
                         android:textSize="13sp" android:textColor="@color/accent"/>
                 </LinearLayout>
                 <SeekBar
@@ -264,9 +264,9 @@
                     android:orientation="horizontal" android:layout_marginTop="6dp">
                     <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="1× (cepat)" android:textSize="10sp" android:textColor="@color/text_muted"/>
+                        android:text="1× (fast)" android:textSize="10sp" android:textColor="@color/text_muted"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="5× (aman)" android:textSize="10sp" android:textColor="@color/text_muted"/>
+                        android:text="5× (safe)" android:textSize="10sp" android:textColor="@color/text_muted"/>
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -275,7 +275,7 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnTest"
             android:layout_width="match_parent" android:layout_height="56dp"
-            android:text="🔔  Test — Goyangkan HP"
+            android:text="🔔  Test — Shake Phone"
             android:textSize="15sp" android:textStyle="bold"
             app:backgroundTint="@color/accent"
             app:cornerRadius="16dp"
@@ -285,7 +285,7 @@
         <TextView
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="ShakeWake v2.0 • Android 7–14 • Samsung / Infinix / Semua Brand"
+            android:text="ShakeWake v2.0 • Android 7–14 • Samsung / Infinix / All Brands"
             android:textSize="11sp" android:textColor="@color/text_muted"
             android:gravity="center" android:lineSpacingMultiplier="1.4"/>
 

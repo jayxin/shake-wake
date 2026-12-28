@@ -13,10 +13,10 @@ import android.widget.Toast
 class ShakeWakeAdmin : DeviceAdminReceiver() {
 
     override fun onEnabled(context: Context, intent: Intent) {
-        Toast.makeText(context, "✓ ShakeWake Admin aktif", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, "✓ ShakeWake Admin enabled", Toast.LENGTH_SHORT).show()
     }
 
     override fun onDisabled(context: Context, intent: Intent) {
-        Toast.makeText(context, "ShakeWake Admin dinonaktifkan", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, "ShakeWake Admin disabled", Toast.LENGTH_SHORT).show()
     }
 }
